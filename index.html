@@ -1,0 +1,1350 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PINTAR EXIM | Pusat Edukasi Kepabeanan, CEISA 4.0 & Solusi Ekspor-Impor</title>
+    
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            50: '#f0f4f8',
+                            100: '#d9e2ec',
+                            200: '#bcccdc',
+                            300: '#9fb3c8',
+                            400: '#829ab1',
+                            500: '#627d98',
+                            600: '#486581',
+                            700: '#334e68',
+                            800: '#102a43',
+                            900: '#0a192f',
+                        },
+                        gold: {
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom subtle scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f8fafc;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        
+        /* Glassmorphism navbar */
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        /* Subtle grid pattern background */
+        .bg-grid-pattern {
+            background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-sky-500 selection:text-white">
+
+    <!-- ==================== HEADER / NAVBAR ==================== -->
+    <header class="fixed top-0 inset-x-0 z-50 glass-nav border-b border-slate-200/80 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Brand Logo -->
+                <a href="#beranda" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-navy-900 to-sky-700 flex items-center justify-center text-white shadow-md group-hover:shadow-lg transition-all">
+                        <i class="fa-solid fa-ship text-lg text-amber-400"></i>
+                    </div>
+                    <div>
+                        <span class="font-display font-extrabold text-xl tracking-tight text-navy-900 block leading-none">PINTAR <span class="text-sky-600">EXIM</span></span>
+                        <span class="text-[11px] font-medium text-slate-500 tracking-wider uppercase">Customs & Trade Solutions</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Menu -->
+                <nav class="hidden lg:flex items-center gap-8">
+                    <a href="#beranda" class="text-sm font-medium text-slate-600 hover:text-navy-900 transition-colors">Beranda</a>
+                    <a href="#profil" class="text-sm font-medium text-slate-600 hover:text-navy-900 transition-colors">Tentang Kami</a>
+                    <a href="#katalog" class="text-sm font-medium text-slate-600 hover:text-navy-900 transition-colors">Katalog E-Book</a>
+                    <a href="#kalkulator" class="text-sm font-medium text-slate-600 hover:text-navy-900 transition-colors flex items-center gap-1.5">
+                        <span>Kalkulator Bea Masuk</span>
+                        <span class="px-1.5 py-0.5 text-[10px] font-bold bg-sky-100 text-sky-700 rounded-md">Alat</span>
+                    </a>
+                    <a href="#galeri" class="text-sm font-medium text-slate-600 hover:text-navy-900 transition-colors">Galeri</a>
+                    <a href="#kontak" class="text-sm font-medium text-slate-600 hover:text-navy-900 transition-colors">Kontak</a>
+                </nav>
+
+                <!-- CTA Button & Mobile Menu Toggle -->
+                <div class="flex items-center gap-3">
+                    <a href="#katalog" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-sm font-semibold shadow-sm hover:shadow transition-all">
+                        <i class="fa-solid fa-book-open text-amber-400 text-xs"></i>
+                        <span>Jelajahi Panduan</span>
+                    </a>
+                    <button id="mobile-menu-btn" aria-label="Buka Menu" class="lg:hidden p-2.5 rounded-xl text-slate-600 hover:text-navy-900 hover:bg-slate-100 transition-colors">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-6 space-y-2 shadow-lg">
+            <a href="#beranda" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-navy-900">Beranda</a>
+            <a href="#profil" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-navy-900">Tentang Kami</a>
+            <a href="#katalog" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-navy-900">Katalog E-Book</a>
+            <a href="#kalkulator" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-navy-900">Kalkulator Bea Masuk & PDRI</a>
+            <a href="#galeri" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-navy-900">Galeri & Dokumentasi</a>
+            <a href="#kontak" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-navy-900">Kontak & Konsultasi</a>
+            <div class="pt-2">
+                <a href="#katalog" class="mobile-link flex justify-center items-center gap-2 w-full py-3 rounded-xl bg-navy-900 text-white text-sm font-semibold">
+                    <i class="fa-solid fa-book-open text-amber-400"></i>
+                    <span>Lihat Semua E-Book</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section id="beranda" class="relative pt-28 pb-20 lg:pt-36 lg:pb-28 overflow-hidden bg-white">
+        <!-- Background accents -->
+        <div class="absolute inset-0 bg-grid-pattern opacity-40 pointer-events-none"></div>
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-sky-100 rounded-full blur-3xl opacity-70 pointer-events-none"></div>
+        <div class="absolute top-1/2 -left-24 w-72 h-72 bg-amber-50 rounded-full blur-3xl opacity-80 pointer-events-none"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <!-- Left Copy -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-50 border border-sky-200/80 text-sky-800 text-xs font-semibold tracking-wide">
+                        <span class="w-2 h-2 rounded-full bg-sky-500 animate-pulse"></span>
+                        <span>Update Regulasi Kepabeanan & CEISA 4.0</span>
+                    </div>
+                    
+                    <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-navy-900 leading-[1.15] tracking-tight">
+                        Kuasai Operasional <span class="text-sky-600">Ekspor-Impor</span> & Kepabeanan Secara Praktis
+                    </h1>
+                    
+                    <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                        <strong>PINTAR EXIM</strong> hadir sebagai pusat edukasi, modul panduan teknis CEISA 4.0, Kawasan Berikat, serta solusi perhitungan pajak impor yang dirancang sistematis untuk staf EXIM, PPJK, dan pelaku usaha di Indonesia.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#katalog" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-semibold text-sm shadow-lg shadow-navy-900/15 hover:shadow-xl transition-all flex items-center justify-center gap-2.5">
+                            <span>Lihat Katalog E-Book</span>
+                            <i class="fa-solid fa-arrow-right text-amber-400"></i>
+                        </a>
+                        <a href="#kalkulator" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-white hover:bg-slate-50 text-navy-900 border border-slate-200 font-semibold text-sm shadow-sm transition-all flex items-center justify-center gap-2.5">
+                            <i class="fa-solid fa-calculator text-sky-600"></i>
+                            <span>Simulasi Bea Masuk</span>
+                        </a>
+                    </div>
+
+                    <!-- Quick Trust Metrics -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-slate-100 max-w-lg mx-auto lg:mx-0">
+                        <div>
+                            <p class="font-display font-extrabold text-2xl text-navy-900">100%</p>
+                            <p class="text-xs text-slate-500 mt-0.5">Studi Kasus Riil</p>
+                        </div>
+                        <div>
+                            <p class="font-display font-extrabold text-2xl text-sky-600">CEISA 4.0</p>
+                            <p class="text-xs text-slate-500 mt-0.5">Panduan Langkah Demi Langkah</p>
+                        </div>
+                        <div>
+                            <p class="font-display font-extrabold text-2xl text-amber-500">1.500+</p>
+                            <p class="text-xs text-slate-500 mt-0.5">Praktisi Terbantu</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Visual Card Illustration -->
+                <div class="lg:col-span-5">
+                    <div class="relative mx-auto max-w-md">
+                        <!-- Main Corporate Card -->
+                        <div class="bg-gradient-to-br from-navy-900 via-navy-800 to-sky-900 rounded-3xl p-7 text-white shadow-2xl border border-navy-700/60 relative overflow-hidden">
+                            <div class="absolute top-0 right-0 w-40 h-40 bg-sky-500/10 rounded-full -mr-12 -mt-12"></div>
+                            <div class="flex items-center justify-between mb-6">
+                                <span class="px-3 py-1 rounded-lg bg-white/10 text-amber-300 text-xs font-semibold tracking-wider">MODUL UNGGULAN</span>
+                                <i class="fa-solid fa-shield-halved text-sky-400 text-xl"></i>
+                            </div>
+                            
+                            <h3 class="font-display font-bold text-xl mb-2">Paket Lengkap Operasional EXIM & Kawasan Berikat</h3>
+                            <p class="text-sm text-slate-300 mb-6 leading-relaxed">
+                                Panduan visual pengisian modul BC 2.3, BC 2.5, BC 3.0, BC 4.0, BC 4.1, hingga pengurusan SKA/COO tanpa bingung.
+                            </p>
+
+                            <!-- Checklist items -->
+                            <div class="space-y-3 mb-7 text-sm">
+                                <div class="flex items-center gap-3 bg-white/5 p-2.5 rounded-xl">
+                                    <i class="fa-solid fa-circle-check text-amber-400"></i>
+                                    <span>Tangkapan layar menu CEISA 4.0 terbaru</span>
+                                </div>
+                                <div class="flex items-center gap-3 bg-white/5 p-2.5 rounded-xl">
+                                    <i class="fa-solid fa-circle-check text-amber-400"></i>
+                                    <span>Tips mitigasi kesalahan input & jalur merah</span>
+                                </div>
+                                <div class="flex items-center gap-3 bg-white/5 p-2.5 rounded-xl">
+                                    <i class="fa-solid fa-circle-check text-amber-400"></i>
+                                    <span>Template Excel perhitungan & checklist dokumen</span>
+                                </div>
+                            </div>
+
+                            <a href="#katalog" class="block w-full py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-navy-950 font-bold text-center text-sm transition-colors shadow-md">
+                                Dapatkan E-Book Sekarang
+                            </a>
+                        </div>
+
+                        <!-- Floating Badge -->
+                        <div class="hidden sm:flex items-center gap-3 bg-white p-3.5 rounded-2xl shadow-xl border border-slate-100 absolute -bottom-5 -left-6">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-file-invoice-dollar"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-bold text-navy-900">Bebas Kesalahan Hitung</p>
+                                <p class="text-[11px] text-slate-500">Dilengkapi Kalkulator PDRI</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== PROFIL & KEUNGGULAN ==================== -->
+    <section id="profil" class="py-20 bg-slate-50 border-y border-slate-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="text-xs font-bold uppercase tracking-widest text-sky-600">Mengapa Memilih PINTAR EXIM</span>
+                <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-navy-900 mt-2">
+                    Menjembatani Regulasi Kepabeanan dengan Praktik Lapangan
+                </h2>
+                <p class="text-slate-600 text-sm sm:text-base mt-3 leading-relaxed">
+                    Kami menyusun materi edukasi berdasarkan pengalaman langsung praktisi kepabeanan dan logistik internasional agar mudah dipahami oleh pemula maupun profesional perusahaan.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="bg-white rounded-2xl p-7 border border-slate-200/80 shadow-sm hover:shadow-md transition-all">
+                    <div class="w-12 h-12 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center text-xl mb-5">
+                        <i class="fa-solid fa-user-tie"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-navy-900 mb-2">Disusun Praktisi Berpengalaman</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Materi ditulis langsung oleh praktisi yang menangani dokumen kepabeanan, Kawasan Berikat, dan logistik ekspor-impor sehari-hari, bukan sekadar teori akademis.
+                    </p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-white rounded-2xl p-7 border border-slate-200/80 shadow-sm hover:shadow-md transition-all">
+                    <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-xl mb-5">
+                        <i class="fa-solid fa-layer-group"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-navy-900 mb-2">Panduan Visual Langkah Demi Langkah</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Dilengkapi alur dokumen, ilustrasi pengisian kolom per kolom pada sistem CEISA 4.0, serta contoh kasus perhitungan nilai pabean dan pajak impor.
+                    </p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-white rounded-2xl p-7 border border-slate-200/80 shadow-sm hover:shadow-md transition-all">
+                    <div class="w-12 h-12 rounded-xl bg-navy-50 text-navy-800 flex items-center justify-center text-xl mb-5">
+                        <i class="fa-solid fa-scale-balanced"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-navy-900 mb-2">Berbasis Regulasi Terkini</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Selalu mengacu pada Peraturan Menteri Keuangan (PMK) dan Peraturan Direktur Jenderal Bea dan Cukai terbaru untuk meminimalkan risiko notul maupun sanksi administrasi.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== KATALOG PRODUK DIGITAL / E-BOOK ==================== -->
+    <section id="katalog" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-sky-600">Katalog Modul Digital</span>
+                    <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-navy-900 mt-2">
+                        E-Book & Panduan Praktis EXIM
+                    </h2>
+                    <p class="text-slate-600 text-sm mt-2 max-w-2xl">
+                        Pilih panduan sesuai kebutuhan operasional Anda. Klik <strong>"Pratinjau Daftar Isi"</strong> untuk melihat cakupan materi atau pesan langsung melalui WhatsApp.
+                    </p>
+                </div>
+
+                <!-- Search Input -->
+                <div class="relative w-full md:w-72">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                    <input type="text" id="ebook-search" placeholder="Cari BC 2.3, Ekspor, SKA..." class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500/30 focus:border-sky-500 text-sm transition-all">
+                </div>
+            </div>
+
+            <!-- Category Filter Pills -->
+            <div id="category-filters" class="flex flex-wrap gap-2 mb-8">
+                <button data-category="Semua" class="filter-btn active px-4 py-2 rounded-xl text-xs font-semibold bg-navy-900 text-white shadow-sm transition-all">
+                    Semua Modul
+                </button>
+                <button data-category="Kawasan Berikat" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all">
+                    Kawasan Berikat & CEISA 4.0
+                </button>
+                <button data-category="Ekspor & SKA" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all">
+                    Ekspor & SKA / COO
+                </button>
+                <button data-category="Dasar & Umum" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all">
+                    Dasar EXIM & Incoterms
+                </button>
+                <button data-category="Bundling Hemat" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all">
+                    Paket Bundling
+                </button>
+            </div>
+
+            <!-- E-Book Cards Grid (Rendered via JavaScript) -->
+            <div id="ebook-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Cards injected dynamically -->
+            </div>
+
+            <!-- Empty State when no search matches -->
+            <div id="ebook-empty" class="hidden text-center py-16 bg-slate-50 rounded-2xl border border-dashed border-slate-200">
+                <i class="fa-solid fa-folder-open text-4xl text-slate-300 mb-3"></i>
+                <p class="font-semibold text-slate-700">Modul tidak ditemukan</p>
+                <p class="text-xs text-slate-500 mt-1">Coba gunakan kata kunci lain seperti "BC 2.3", "Ekspor", atau "Bundling".</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== KALKULATOR SIMULASI BEA MASUK & PDRI ==================== -->
+    <section id="kalkulator" class="py-20 bg-gradient-to-b from-slate-50 to-sky-50/40 border-y border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-100 text-sky-800 text-xs font-bold uppercase tracking-wider">
+                    <i class="fa-solid fa-calculator"></i> Alat Bantu Interaktif
+                </span>
+                <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-navy-900 mt-3">
+                    Kalkulator Simulasi Bea Masuk & Pajak Impor (PDRI)
+                </h2>
+                <p class="text-slate-600 text-sm sm:text-base mt-2">
+                    Hitung estimasi Nilai Pabean (CIF), Bea Masuk, PPN Impor, dan PPh Pasal 22 secara instan dan akurat sesuai formula kepabeanan Indonesia.
+                </p>
+            </div>
+
+            <div class="grid lg:grid-cols-12 gap-8 items-start">
+                <!-- Input Form Panel -->
+                <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/90">
+                    <div class="flex items-center justify-between pb-4 mb-6 border-b border-slate-100">
+                        <h3 class="font-display font-bold text-lg text-navy-900 flex items-center gap-2">
+                            <span class="w-7 h-7 rounded-lg bg-navy-900 text-white text-xs flex items-center justify-center">1</span>
+                            <span>Data Nilai Pabean & Tarif</span>
+                        </h3>
+                        <button type="button" id="reset-calc-btn" class="text-xs font-semibold text-sky-600 hover:text-sky-700 flex items-center gap-1">
+                            <i class="fa-solid fa-rotate-left"></i> Reset Contoh
+                        </button>
+                    </div>
+
+                    <div class="space-y-5">
+                        <!-- Mata Uang & Kurs Pajak -->
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="calc-currency" class="block text-xs font-semibold text-slate-700 mb-1.5">Mata Uang Transaksi</label>
+                                <select id="calc-currency" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm font-medium text-navy-900 focus:bg-white focus:ring-2 focus:ring-sky-500/30 focus:border-sky-500 outline-none">
+                                    <option value="USD" selected>USD - Dolar Amerika Serikat</option>
+                                    <option value="IDR">IDR - Rupiah Indonesia</option>
+                                </select>
+                            </div>
+                            <div id="kurs-wrapper">
+                                <label for="calc-kurs" class="block text-xs font-semibold text-slate-700 mb-1.5">Kurs Pajak Mingguan (IDR)</label>
+                                <div class="relative">
+                                    <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400">Rp</span>
+                                    <input type="number" id="calc-kurs" value="16250" min="1" step="any" class="w-full pl-9 pr-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm font-semibold text-navy-900 focus:bg-white focus:ring-2 focus:ring-sky-500/30 focus:border-sky-500 outline-none">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- FOB, Freight, Insurance -->
+                        <div class="grid sm:grid-cols-3 gap-4">
+                            <div>
+                                <label for="calc-fob" class="block text-xs font-semibold text-slate-700 mb-1.5">Nilai FOB (<span class="curr-label">USD</span>)</label>
+                                <input type="number" id="calc-fob" value="10000" min="0" step="any" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm font-semibold text-navy-900 focus:bg-white focus:ring-2 focus:ring-sky-500/30 focus:border-sky-500 outline-none">
+                            </div>
+                            <div>
+                                <label for="calc-freight" class="block text-xs font-semibold text-slate-700 mb-1.5">Freight / Ongkir (<span class="curr-label">USD</span>)</label>
+                                <input type="number" id="calc-freight" value="450" min="0" step="any" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm font-semibold text-navy-900 focus:bg-white focus:ring-2 focus:ring-sky-500/30 focus:border-sky-500 outline-none">
+                            </div>
+                            <div>
+                                <label for="calc-insurance" class="block text-xs font-semibold text-slate-700 mb-1.5">Insurance (<span class="curr-label">USD</span>)</label>
+                                <input type="number" id="calc-insurance" value="50" min="0" step="any" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm font-semibold text-navy-900 focus:bg-white focus:ring-2 focus:ring-sky-500/30 focus:border-sky-500 outline-none">
+                            </div>
+                        </div>
+
+                        <!-- Tarif BM, PPN, PPh 22 -->
+                        <div class="grid sm:grid-cols-3 gap-4 pt-2 border-t border-slate-100">
+                            <div>
+                                <label for="calc-bm" class="block text-xs font-semibold text-slate-700 mb-1.5">Tarif Bea Masuk (%)</label>
+                                <div class="relative">
+                                    <input type="number" id="calc-bm" value="5" min="0" max="150" step="0.5" class="w-full pl-3.5 pr-8 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm font-semibold text-navy-900 focus:bg-white focus:ring-2 focus:ring-sky-500/30 focus:border-sky-500 outline-none">
+                                    <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400">%</span>
+                                </div>
+                                <p class="text-[11px] text-slate-400 mt-1">0% jika pakai SKA/FTA</p>
+                            </div>
+
+                            <div>
+                                <label for="calc-ppn" class="block text-xs font-semibold text-slate-700 mb-1.5">Tarif PPN Impor (%)</label>
+                                <select id="calc-ppn" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm font-semibold text-navy-900 focus:bg-white focus:ring-2 focus:ring-sky-500/30 focus:border-sky-500 outline-none">
+                                    <option value="11" selected>11% (Standar)</option>
+                                    <option value="12">12% (Tarif Baru / Barang Mewah)</option>
+                                    <option value="0">0% (Dibebaskan / Tidak Dipungut)</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="calc-pph" class="block text-xs font-semibold text-slate-700 mb-1.5">Tarif PPh Pasal 22</label>
+                                <select id="calc-pph" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm font-semibold text-navy-900 focus:bg-white focus:ring-2 focus:ring-sky-500/30 focus:border-sky-500 outline-none">
+                                    <option value="2.5" selected>2,5% (Memiliki API)</option>
+                                    <option value="7.5">7,5% (Non-API)</option>
+                                    <option value="0.5">0,5% (Komoditas Tertentu)</option>
+                                    <option value="0">0% (SKB / Kawasan Berikat)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Info Pembulatan Kepabeanan -->
+                        <div class="bg-amber-50/80 border border-amber-200/80 rounded-xl p-3.5 flex items-start gap-3">
+                            <i class="fa-solid fa-circle-info text-amber-600 mt-0.5 text-sm"></i>
+                            <p class="text-xs text-amber-900 leading-relaxed">
+                                <strong>Catatan Teknis Kepabeanan:</strong> Sesuai ketentuan DJBC, perhitungan Bea Masuk, PPN, dan PPh Pasal 22 masing-masing dibulatkan ke atas dalam ribuan penuh (kelipatan Rp 1.000).
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Output Summary Card -->
+                <div class="lg:col-span-5 bg-navy-900 text-white rounded-3xl p-6 sm:p-8 shadow-xl border border-navy-800">
+                    <div class="flex items-center justify-between pb-4 mb-6 border-b border-navy-700/80">
+                        <h3 class="font-display font-bold text-lg flex items-center gap-2">
+                            <span class="w-7 h-7 rounded-lg bg-sky-500 text-white text-xs flex items-center justify-center">2</span>
+                            <span>Rincian Estimasi Pungutan</span>
+                        </h3>
+                        <button type="button" id="copy-calc-btn" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold text-sky-300 transition-colors flex items-center gap-1.5">
+                            <i class="fa-regular fa-copy"></i>
+                            <span>Salin Hasil</span>
+                        </button>
+                    </div>
+
+                    <div class="space-y-3.5 text-sm">
+                        <div class="flex justify-between items-center text-slate-300">
+                            <span>Total CIF (<span id="res-cif-curr">USD</span>)</span>
+                            <span id="res-cif-valas" class="font-semibold text-white">USD 10,500.00</span>
+                        </div>
+                        <div class="flex justify-between items-center text-slate-300">
+                            <span>Nilai Pabean (CIF dalam IDR)</span>
+                            <span id="res-cif-idr" class="font-semibold text-white">Rp 170.625.000</span>
+                        </div>
+                        
+                        <div class="my-3 border-t border-navy-700/80"></div>
+
+                        <div class="flex justify-between items-center">
+                            <span class="text-slate-300">Bea Masuk (<span id="res-bm-rate">5</span>%)</span>
+                            <span id="res-bm-idr" class="font-bold text-amber-400">Rp 8.532.000</span>
+                        </div>
+                        <div class="flex justify-between items-center text-xs text-slate-400 bg-navy-800/80 px-3 py-2 rounded-lg">
+                            <span>Dasar Pengenaan Pajak (Nilai Impor = CIF + BM)</span>
+                            <span id="res-nilai-impor" class="font-semibold text-slate-200">Rp 179.157.000</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-slate-300">PPN Impor (<span id="res-ppn-rate">11</span>%)</span>
+                            <span id="res-ppn-idr" class="font-bold text-sky-300">Rp 19.708.000</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-slate-300">PPh Pasal 22 (<span id="res-pph-rate">2.5</span>%)</span>
+                            <span id="res-pph-idr" class="font-bold text-sky-300">Rp 4.479.000</span>
+                        </div>
+                    </div>
+
+                    <!-- Total Box -->
+                    <div class="mt-6 p-4 rounded-2xl bg-gradient-to-r from-sky-600/30 to-navy-800 border border-sky-500/40">
+                        <p class="text-xs font-medium text-sky-200 uppercase tracking-wider">Total Pungutan Negara (BM + PDRI)</p>
+                        <p id="res-total-pungutan" class="font-display font-extrabold text-2xl sm:text-3xl text-amber-400 mt-1">Rp 32.719.000</p>
+                    </div>
+
+                    <div class="mt-5">
+                        <a id="consult-calc-wa" href="#" target="_blank" rel="noopener noreferrer" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition-colors shadow-md">
+                            <i class="fa-brands fa-whatsapp text-base"></i>
+                            <span>Konsultasikan Kode HS & Tarif via WhatsApp</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== GALERI & DOKUMENTASI ==================== -->
+    <section id="galeri" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-sky-600">Dokumentasi & Pratinjau</span>
+                    <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-navy-900 mt-2">
+                        Galeri Kegiatan & Cuplikan Materi
+                    </h2>
+                    <p class="text-slate-600 text-sm mt-2">
+                        Klik pada kartu galeri untuk memperbesar tampilan dan membaca keterangan lengkap.
+                    </p>
+                </div>
+
+                <!-- Gallery Filter -->
+                <div class="flex flex-wrap gap-2">
+                    <button data-gal="Semua" class="gal-filter-btn active px-4 py-2 rounded-xl text-xs font-semibold bg-navy-900 text-white transition-all">Semua</button>
+                    <button data-gal="Cuplikan E-Book" class="gal-filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all">Cuplikan E-Book</button>
+                    <button data-gal="Pelatihan" class="gal-filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all">Pelatihan & Workshop</button>
+                    <button data-gal="Logistik" class="gal-filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all">Operasional Logistik</button>
+                </div>
+            </div>
+
+            <!-- Gallery Grid -->
+            <div id="gallery-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Gallery items populated by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== KONTAK & KONSULTASI ==================== -->
+    <section id="kontak" class="py-20 bg-slate-50 border-t border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-3xl shadow-sm border border-slate-200/90 overflow-hidden">
+                <div class="grid lg:grid-cols-12">
+                    <!-- Contact Info Side -->
+                    <div class="lg:col-span-5 bg-navy-900 text-white p-8 sm:p-10 flex flex-col justify-between relative overflow-hidden">
+                        <div class="absolute -bottom-16 -right-16 w-64 h-64 bg-sky-500/10 rounded-full pointer-events-none"></div>
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-widest text-amber-400">Hubungi Kami</span>
+                            <h2 class="font-display font-extrabold text-2xl sm:text-3xl mt-2 leading-tight">
+                                Butuh Konsultasi atau Pemesanan Korporat?
+                            </h2>
+                            <p class="text-sm text-slate-300 mt-3 leading-relaxed">
+                                Tim PINTAR EXIM siap membantu menjawab pertanyaan seputar pemilihan modul e-book, permintaan *in-house training* staf EXIM, maupun konsultasi dokumen kepabeanan.
+                            </p>
+
+                            <div class="space-y-5 mt-8 text-sm">
+                                <div class="flex items-start gap-3.5">
+                                    <div class="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center text-amber-400 shrink-0">
+                                        <i class="fa-brands fa-whatsapp text-base"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs text-slate-400">WhatsApp Admin & Layanan Cepat</p>
+                                        <p class="font-semibold text-white mt-0.5">+62 821-4726-9221</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-start gap-3.5">
+                                    <div class="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center text-sky-400 shrink-0">
+                                        <i class="fa-regular fa-envelope text-base"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs text-slate-400">Email Resmi</p>
+                                        <p class="font-semibold text-white mt-0.5">halo@pintarexim.id</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-start gap-3.5">
+                                    <div class="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center text-sky-400 shrink-0">
+                                        <i class="fa-solid fa-location-dot text-base"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs text-slate-400">Kantor & Pusat Edukasi</p>
+                                        <p class="font-semibold text-white mt-0.5">Kawasan Industri & Logistik, Jakarta - Jawa Barat, Indonesia</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="pt-8 mt-8 border-t border-navy-800">
+                            <p class="text-xs text-slate-400">Jam Operasional Layanan: Senin – Sabtu (08.00 – 17.00 WIB)</p>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Form Side -->
+                    <div class="lg:col-span-7 p-8 sm:p-10">
+                        <h3 class="font-display font-bold text-xl text-navy-900 mb-2">Kirim Pesan atau Pertanyaan</h3>
+                        <p class="text-xs sm:text-sm text-slate-500 mb-6">Isi formulir di bawah ini untuk langsung terhubung ke WhatsApp Admin dengan format pesan yang rapi.</p>
+
+                        <form id="contact-form" class="space-y-4">
+                            <div class="grid sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="contact-name" class="block text-xs font-semibold text-slate-700 mb-1.5">Nama Lengkap *</label>
+                                    <input type="text" id="contact-name" required placeholder="Contoh: Budi Santoso" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-sky-500/30 focus:border-sky-500 text-sm outline-none transition-all">
+                                </div>
+                                <div>
+                                    <label for="contact-company" class="block text-xs font-semibold text-slate-700 mb-1.5">Perusahaan / Instansi</label>
+                                    <input type="text" id="contact-company" placeholder="Contoh: PT Maju Logistik Nusantara" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-sky-500/30 focus:border-sky-500 text-sm outline-none transition-all">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="contact-topic" class="block text-xs font-semibold text-slate-700 mb-1.5">Topik Kebutuhan *</label>
+                                <select id="contact-topic" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-sky-500/30 focus:border-sky-500 text-sm outline-none transition-all">
+                                    <option value="Pemesanan E-Book / Paket Bundling">Pemesanan E-Book / Paket Bundling</option>
+                                    <option value="Konsultasi CEISA 4.0 & Kawasan Berikat">Konsultasi CEISA 4.0 & Kawasan Berikat</option>
+                                    <option value="Permintaan In-House Training Perusahaan">Permintaan In-House Training Perusahaan</option>
+                                    <option value="Pertanyaan Umum Ekspor-Impor">Pertanyaan Umum Ekspor-Impor</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="contact-message" class="block text-xs font-semibold text-slate-700 mb-1.5">Detail Pesan *</label>
+                                <textarea id="contact-message" rows="4" required placeholder="Tuliskan pertanyaan atau kebutuhan modul Anda di sini..." class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-sky-500/30 focus:border-sky-500 text-sm outline-none transition-all"></textarea>
+                            </div>
+
+                            <div class="flex flex-col sm:flex-row items-center gap-3 pt-2">
+                                <button type="submit" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm shadow-sm transition-all flex items-center justify-center gap-2">
+                                    <i class="fa-brands fa-whatsapp text-base"></i>
+                                    <span>Kirim Langsung via WhatsApp</span>
+                                </button>
+                                <button type="button" id="submit-web-only" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-semibold text-sm transition-all">
+                                    Kirim Pesan di Website
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-navy-950 text-slate-400 pt-14 pb-8 border-t border-navy-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8 pb-10 border-b border-navy-800/80">
+                <div class="md:col-span-2 space-y-3">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-sky-600 flex items-center justify-center text-white">
+                            <i class="fa-solid fa-ship text-amber-300"></i>
+                        </div>
+                        <span class="font-display font-extrabold text-xl text-white">PINTAR <span class="text-sky-400">EXIM</span></span>
+                    </div>
+                    <p class="text-sm text-slate-400 max-w-md leading-relaxed">
+                        Platform edukasi kepabeanan, panduan praktis CEISA 4.0, Kawasan Berikat, serta solusi operasional ekspor-impor terpercaya di Indonesia.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold text-sm mb-3">Navigasi Cepat</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#beranda" class="hover:text-sky-400 transition-colors">Beranda</a></li>
+                        <li><a href="#profil" class="hover:text-sky-400 transition-colors">Tentang PINTAR EXIM</a></li>
+                        <li><a href="#katalog" class="hover:text-sky-400 transition-colors">Katalog E-Book</a></li>
+                        <li><a href="#kalkulator" class="hover:text-sky-400 transition-colors">Kalkulator Bea Masuk</a></li>
+                        <li><a href="#galeri" class="hover:text-sky-400 transition-colors">Galeri & Dokumentasi</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold text-sm mb-3">Topik Populer</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#katalog" class="hover:text-sky-400 transition-colors">CEISA 4.0 BC 2.3 & BC 2.5</a></li>
+                        <li><a href="#katalog" class="hover:text-sky-400 transition-colors">Dokumen Ekspor BC 3.0</a></li>
+                        <li><a href="#katalog" class="hover:text-sky-400 transition-colors">Kawasan Berikat BC 4.0 / 4.1</a></li>
+                        <li><a href="#katalog" class="hover:text-sky-400 transition-colors">Surat Keterangan Asal (SKA)</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-500">
+                <p>&copy; 2026 PINTAR EXIM Indonesia. Seluruh Hak Cipta Dilindungi Undang-Undang.</p>
+                <p>Edukasi Praktis Kepabeanan & Perdagangan Internasional</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== FLOATING WHATSAPP BUTTON ==================== -->
+    <a id="floating-wa" href="https://wa.me/6282147269221?text=Halo%20Admin%20PINTAR%20EXIM,%20saya%20ingin%20bertanya%20seputar%20panduan%20E-Book%20EXIM." target="_blank" rel="noopener noreferrer" aria-label="Chat WhatsApp PINTAR EXIM" class="fixed bottom-6 right-6 z-40 group flex items-center gap-2.5 bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-3.5 rounded-full shadow-xl hover:shadow-2xl transition-all">
+        <i class="fa-brands fa-whatsapp text-2xl"></i>
+        <span class="hidden sm:inline text-xs font-bold pr-1">Chat Admin EXIM</span>
+    </a>
+
+    <!-- ==================== MODAL DETAIL E-BOOK (DAFTAR ISI) ==================== -->
+    <div id="ebook-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navy-950/70 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-xl w-full overflow-hidden shadow-2xl border border-slate-200 animate-fade-in">
+            <div class="bg-navy-900 text-white p-6 flex justify-between items-start gap-4">
+                <div>
+                    <span id="modal-category" class="px-2.5 py-1 rounded-md bg-sky-500/20 text-sky-300 text-[11px] font-bold uppercase tracking-wider">Kategori</span>
+                    <h3 id="modal-title" class="font-display font-bold text-lg sm:text-xl mt-2 leading-snug">Judul E-Book</h3>
+                </div>
+                <button id="close-ebook-modal" aria-label="Tutup Modal" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors shrink-0">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="p-6 max-h-[70vh] overflow-y-auto space-y-5">
+                <p id="modal-desc" class="text-sm text-slate-600 leading-relaxed"></p>
+
+                <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200/80">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-navy-900 mb-3 flex items-center gap-2">
+                        <i class="fa-solid fa-list-check text-sky-600"></i>
+                        <span>Ringkasan Daftar Isi & Cakupan Materi:</span>
+                    </h4>
+                    <ul id="modal-toc" class="space-y-2 text-sm text-slate-700">
+                        <!-- TOC items injected via JS -->
+                    </ul>
+                </div>
+
+                <div class="flex items-center justify-between pt-2 border-t border-slate-100">
+                    <div>
+                        <span class="text-xs text-slate-400 block">Investasi Modul (PDF + Bonus)</span>
+                        <span id="modal-price" class="font-display font-extrabold text-xl text-navy-900">Rp 0</span>
+                    </div>
+                    <a id="modal-wa-btn" href="#" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm flex items-center gap-2 shadow-sm transition-colors">
+                        <i class="fa-brands fa-whatsapp text-base"></i>
+                        <span>Pesan via WhatsApp</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL LIGHTBOX GALERI ==================== -->
+    <div id="gallery-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navy-950/80 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl">
+            <div class="relative">
+                <div id="gal-modal-visual" class="h-64 sm:h-80 w-full flex items-center justify-center p-8 text-white">
+                    <!-- Visual illustration injected via JS -->
+                </div>
+                <button id="close-gal-modal" aria-label="Tutup Galeri" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-black/40 hover:bg-black/60 text-white flex items-center justify-center transition-colors">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="p-6">
+                <span id="gal-modal-cat" class="text-xs font-bold uppercase tracking-wider text-sky-600">Kategori</span>
+                <h3 id="gal-modal-title" class="font-display font-bold text-xl text-navy-900 mt-1">Judul Dokumentasi</h3>
+                <p id="gal-modal-desc" class="text-sm text-slate-600 mt-2 leading-relaxed">Deskripsi detail.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div id="toast-box" class="fixed bottom-24 right-6 z-50 hidden items-center gap-3 bg-navy-900 text-white px-4 py-3 rounded-xl shadow-xl border border-navy-700 text-xs sm:text-sm">
+        <i class="fa-solid fa-circle-check text-emerald-400 text-base"></i>
+        <span id="toast-msg">Notifikasi</span>
+    </div>
+
+    <!-- ==================== JAVASCRIPT INTERACTIVITY ==================== -->
+    <script>
+        // Konfigurasi Nomor WhatsApp Admin (Format Internasional tanpa tanda +)
+        const ADMIN_WA_NUMBER = "6282147269221";
+
+        // Data Produk Digital / E-Book PINTAR EXIM
+        const ebooksData = [
+            {
+                id: 1,
+                title: "Panduan Praktis CEISA 4.0: Pengisian Dokumen BC 2.3 & BC 2.5 (Kawasan Berikat)",
+                category: "Kawasan Berikat",
+                badge: "Terlaris",
+                code: "MODUL BC 2.3 & 2.5",
+                colorFrom: "from-navy-900",
+                colorTo: "to-sky-800",
+                icon: "fa-laptop-file",
+                pages: "145 Halaman + Template",
+                price: 149000,
+                shortDesc: "Langkah demi langkah pengisian modul impor bahan baku ke Kawasan Berikat (BC 2.3) dan pengeluaran ke TLDDP / lokal (BC 2.5) pada portal CEISA 4.0.",
+                toc: [
+                    "Bab 1: Pengenalan Ekosistem CEISA 4.0 & Persiapan Dokumen Pelengkap",
+                    "Bab 2: Tutorial Input BC 2.3 (Header, Entitas, Dokumen, Pengangkut & Kemasan)",
+                    "Bab 3: Pengisian Detail Barang, HS Code, dan Penentuan Tarif Fasilitas",
+                    "Bab 4: Tata Cara Pengeluaran Lokal BC 2.5 & Perhitungan Bea Masuk / PDRI",
+                    "Bab 5: Troubleshooting Error Validasi & Simulasi Billing Pembayaran"
+                ]
+            },
+            {
+                id: 2,
+                title: "Panduan Lengkap Dokumen Ekspor BC 3.0 & BC 3.3 (Pusat Logistik Berikat)",
+                category: "Ekspor & SKA",
+                badge: "Update 2026",
+                code: "MODUL EKSPOR",
+                colorFrom: "from-sky-800",
+                colorTo: "to-cyan-700",
+                icon: "fa-plane-departure",
+                pages: "120 Halaman",
+                price: 135000,
+                shortDesc: "Kupas tuntas prosedur pemberitahuan ekspor barang (PEB / BC 3.0), jenis-jenis ekspor, pemeriksaan fisik, hingga terbitnya NPE.",
+                toc: [
+                    "Bab 1: Alur Ekspor Umum, Ekspor Fasilitas, dan Ekspor Sementara",
+                    "Bab 2: Panduan Pengisian PEB (BC 3.0) di CEISA 4.0 Secara Sistematis",
+                    "Bab 3: Penanganan Nota Pelayanan Ekspor (NPE), PPB, dan Pembetulan/Pembatalan PEB",
+                    "Bab 4: Pengenalan BC 3.3 untuk Pengeluaran Ekspor Melalui PLB",
+                    "Bab 5: Checklist Dokumen Ekspor (Invoice, Packing List, B/L atau AWB)"
+                ]
+            },
+            {
+                id: 3,
+                title: "Mastering Kawasan Berikat: BC 4.0, BC 4.1, BC 2.7, BC 2.6.1 & BC 2.6.2",
+                category: "Kawasan Berikat",
+                badge: "Wajib Staf KB",
+                code: "KAWASAN BERIKAT",
+                colorFrom: "from-slate-800",
+                colorTo: "to-navy-900",
+                icon: "fa-industry",
+                pages: "168 Halaman",
+                price: 165000,
+                shortDesc: "Referensi terlengkap mutasi barang antar kawasan berikat, pemasukan asal lokal (BC 4.0), pengeluaran kembali (BC 4.1), serta skema subkontrak.",
+                toc: [
+                    "Bab 1: Konsep Fasilitas Kawasan Berikat & Kewajiban IT Inventory",
+                    "Bab 2: Pemasukan Barang Asal Tempat Lain Dalam Daerah Pabean (BC 4.0)",
+                    "Bab 3: Pengeluaran Kembali Barang Asal TLDDP (BC 4.1) & Perlakuan PPN",
+                    "Bab 4: Pemindahan Barang Antar Tempat Penimbunan Berikat (BC 2.7)",
+                    "Bab 5: Mekanisme Subkontrak Keluar & Masuk Kembali (BC 2.6.1 & BC 2.6.2)"
+                ]
+            },
+            {
+                id: 4,
+                title: "Panduan Lengkap Surat Keterangan Asal (SKA / COO) & Eksportir Teregistrasi (ER)",
+                category: "Ekspor & SKA",
+                badge: "Preferensi Tarif",
+                code: "SKA / e-COO",
+                colorFrom: "from-emerald-800",
+                colorTo: "to-teal-900",
+                icon: "fa-certificate",
+                pages: "110 Halaman",
+                price: 129000,
+                shortDesc: "Cara memanfaatkan fasilitas pembebasan bea masuk negara tujuan melalui e-SKA Kemendag (Form D, Form E, Form AK, IJEPA, RCEP) & Deklarasi Asal Barang.",
+                toc: [
+                    "Bab 1: Memahami Rules of Origin (ROO) & Kriteria Asal Barang (WO, PE, RVC, CTC)",
+                    "Bab 2: Registrasi Akun e-SKA Kemendag & Penyusunan Cost Structure",
+                    "Bab 3: Pengajuan Form D (ATIGA), Form E (ACFTA), dan RCEP Langkah Demi Langkah",
+                    "Bab 4: Mengenal Eksportir Teregistrasi (ER) & Pembuatan Invoice Declaration",
+                    "Bab 5: Antisipasi Retroactive Check & Rejection SKA di Negara Tujuan"
+                ]
+            },
+            {
+                id: 5,
+                title: "Kamus Istilah Ekspor-Impor & Incoterms Praktis untuk Pemula & Profesional",
+                category: "Dasar & Umum",
+                badge: "Ramah Pemula",
+                code: "FUNDAMENTAL",
+                colorFrom: "from-amber-600",
+                colorTo: "to-orange-700",
+                icon: "fa-globe",
+                pages: "98 Halaman",
+                price: 99000,
+                shortDesc: "Pahami 200+ istilah krusial kepabeanan, pelayaran, kepelabuhanan, metode pembayaran (L/C, T/T), serta penerapan Incoterms® dalam kontrak dagang.",
+                toc: [
+                    "Bab 1: Pihak-Pihak yang Terlibat dalam Transaksi Perdagangan Internasional",
+                    "Bab 2: Bedah Praktis 11 Term Incoterms® (EXW, FOB, CFR, CIF, DDP, dll.)",
+                    "Bab 3: Dokumen Utama Pengapalan (Master B/L, House B/L, Telex Release, DO)",
+                    "Bab 4: Istilah Kepabeanan & Pelabuhan (Demurrage, Detention, Lartas, Jalur Merah/Hijau)",
+                    "Bab 5: Glosarium Lengkap A–Z Istilah Ekspor, Impor & Logistik"
+                ]
+            },
+            {
+                id: 6,
+                title: "Paket Bundling Lengkap: Semua Panduan Operasional EXIM & Kepabeanan (5 E-Book)",
+                category: "Bundling Hemat",
+                badge: "Hemat Rp 227.000",
+                code: "ALL-IN-ONE BUNDLE",
+                colorFrom: "from-navy-950",
+                colorTo: "to-amber-600",
+                icon: "fa-crown",
+                pages: "640+ Halaman + Bonus Excel",
+                price: 450000,
+                shortDesc: "Akses seluruh 5 seri e-book unggulan PINTAR EXIM dalam satu paket hemat, ditambah bonus spreadsheet kalkulator HPP impor dan checklist audit.",
+                toc: [
+                    "Termasuk E-Book 1: Panduan Praktis CEISA 4.0 (BC 2.3 & BC 2.5)",
+                    "Termasuk E-Book 2: Panduan Lengkap Dokumen Ekspor (BC 3.0 & BC 3.3)",
+                    "Termasuk E-Book 3: Mastering Kawasan Berikat (BC 4.0, 4.1, 2.7, 2.6.1/2)",
+                    "Termasuk E-Book 4: Panduan Lengkap SKA / COO & Eksportir Teregistrasi",
+                    "Termasuk E-Book 5: Kamus Istilah EXIM & Incoterms + Bonus File Excel"
+                ]
+            }
+        ];
+
+        // Data Galeri & Dokumentasi
+        const galleryData = [
+            {
+                id: 1,
+                category: "Cuplikan E-Book",
+                title: "Tampilan Panduan Visual CEISA 4.0",
+                desc: "Setiap langkah pengisian tab Header, Entitas, Dokumen, hingga Barang dilengkapi anotasi panah dan penjelasan kolom wajib diisi.",
+                bgClass: "from-navy-900 to-sky-700",
+                icon: "fa-desktop"
+            },
+            {
+                id: 2,
+                category: "Pelatihan",
+                title: "In-House Training Tim EXIM & PPJK",
+                desc: "Sesi pendampingan teknis pengklasifikasian HS Code (BTKI) dan mitigasi kesalahan pemberitahuan pabean untuk perusahaan manufaktur.",
+                bgClass: "from-sky-700 to-cyan-600",
+                icon: "fa-chalkboard-user"
+            },
+            {
+                id: 3,
+                category: "Logistik",
+                title: "Alur Pemeriksaan Fisik & Gate-In Pelabuhan",
+                desc: "Diagram alur koordinasi antara eksportir, forwarder, depo kontainer, dan terminal peti kemas hingga terbitnya NPE.",
+                bgClass: "from-slate-800 to-navy-800",
+                icon: "fa-boxes-stacked"
+            },
+            {
+                id: 4,
+                category: "Cuplikan E-Book",
+                title: "Matriks Dokumen Kawasan Berikat",
+                desc: "Tabel ringkas perbandingan penggunaan BC 2.3, BC 2.5, BC 2.6.1, BC 2.6.2, BC 2.7, BC 4.0, dan BC 4.1 agar tidak tertukar.",
+                bgClass: "from-amber-600 to-navy-900",
+                icon: "fa-table-list"
+            },
+            {
+                id: 5,
+                category: "Pelatihan",
+                title: "Workshop Perhitungan Nilai Pabean & PDRI",
+                desc: "Simulasi studi kasus pembebanan freight, insurance, royalti, serta perhitungan pembulatan Bea Masuk dan Pajak Dalam Rangka Impor.",
+                bgClass: "from-emerald-700 to-teal-900",
+                icon: "fa-calculator"
+            },
+            {
+                id: 6,
+                category: "Logistik",
+                title: "Verifikasi Dokumen Pengapalan & e-SKA",
+                desc: "Proses pencocokan data Bill of Lading, Commercial Invoice, Packing List, dan draft Surat Keterangan Asal sebelum pengajuan.",
+                bgClass: "from-indigo-800 to-navy-900",
+                icon: "fa-file-shield"
+            }
+        ];
+
+        // Helper Format Rupiah
+        function formatIDR(amount) {
+            return "Rp " + Math.round(amount).toLocaleString("id-ID");
+        }
+
+        // Helper Toast Notification
+        function showToast(message) {
+            const toast = document.getElementById("toast-box");
+            const toastMsg = document.getElementById("toast-msg");
+            toastMsg.textContent = message;
+            toast.classList.remove("hidden");
+            toast.classList.add("flex");
+            setTimeout(() => {
+                toast.classList.add("hidden");
+                toast.classList.remove("flex");
+            }, 3500);
+        }
+
+        // ==================== RENDER KATALOG E-BOOK ====================
+        const ebookGrid = document.getElementById("ebook-grid");
+        const ebookEmpty = document.getElementById("ebook-empty");
+        const searchInput = document.getElementById("ebook-search");
+        const filterBtns = document.querySelectorAll(".filter-btn");
+        let activeCategory = "Semua";
+
+        function createWhatsAppOrderUrl(bookTitle, price) {
+            const text = `Halo Admin PINTAR EXIM, saya ingin memesan E-Book:\n\n*${bookTitle}*\nHarga: ${formatIDR(price)}\n\nMohon informasi cara pembayarannya. Terima kasih.`;
+            return `https://wa.me/${ADMIN_WA_NUMBER}?text=${encodeURIComponent(text)}`;
+        }
+
+        function renderEbooks() {
+            const query = searchInput.value.toLowerCase().trim();
+            const filtered = ebooksData.filter(book => {
+                const matchCategory = activeCategory === "Semua" || book.category === activeCategory;
+                const matchSearch = book.title.toLowerCase().includes(query) ||
+                                    book.shortDesc.toLowerCase().includes(query) ||
+                                    book.code.toLowerCase().includes(query);
+                return matchCategory && matchSearch;
+            });
+
+            ebookGrid.innerHTML = "";
+
+            if (filtered.length === 0) {
+                ebookEmpty.classList.remove("hidden");
+                return;
+            } else {
+                ebookEmpty.classList.add("hidden");
+            }
+
+            filtered.forEach(book => {
+                const waUrl = createWhatsAppOrderUrl(book.title, book.price);
+                const card = document.createElement("div");
+                card.className = "bg-white rounded-2xl border border-slate-200/90 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col overflow-hidden group";
+
+                card.innerHTML = `
+                    <!-- Visual Cover Ilustrasi E-Book -->
+                    <div class="relative h-48 bg-gradient-to-br ${book.colorFrom} ${book.colorTo} p-6 text-white flex flex-col justify-between overflow-hidden">
+                        <div class="absolute -right-6 -bottom-6 text-white/10 text-8xl group-hover:scale-110 transition-transform duration-500">
+                            <i class="fa-solid ${book.icon}"></i>
+                        </div>
+                        <div class="flex items-center justify-between relative z-10">
+                            <span class="px-2.5 py-1 rounded-md bg-white/15 backdrop-blur-sm text-[10px] font-bold tracking-wider uppercase">
+                                ${book.code}
+                            </span>
+                            <span class="px-2.5 py-1 rounded-full bg-amber-400 text-navy-950 text-[10px] font-extrabold">
+                                ${book.badge}
+                            </span>
+                        </div>
+                        <div class="relative z-10">
+                            <p class="text-[11px] text-sky-200 font-medium">${book.pages}</p>
+                            <p class="font-display font-bold text-sm leading-snug line-clamp-2 mt-0.5">${book.title}</p>
+                        </div>
+                    </div>
+
+                    <!-- Card Body -->
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="text-[11px] font-semibold text-sky-700 bg-sky-50 px-2.5 py-0.5 rounded-md">${book.category}</span>
+                            </div>
+                            <h3 class="font-display font-bold text-base text-navy-900 leading-snug mb-2">
+                                ${book.title}
+                            </h3>
+                            <p class="text-xs text-slate-600 leading-relaxed mb-4">
+                                ${book.shortDesc}
+                            </p>
+                        </div>
+
+                        <div class="pt-4 border-t border-slate-100 space-y-3">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <span class="text-[11px] text-slate-400 block">Harga E-Book</span>
+                                    <span class="font-display font-extrabold text-lg text-navy-900">${formatIDR(book.price)}</span>
+                                </div>
+                                <button type="button" data-id="${book.id}" class="preview-btn px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-navy-900 text-xs font-semibold transition-colors flex items-center gap-1.5">
+                                    <i class="fa-regular fa-eye"></i>
+                                    <span>Daftar Isi</span>
+                                </button>
+                            </div>
+
+                            <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center justify-center gap-2 shadow-sm transition-all">
+                                <i class="fa-brands fa-whatsapp text-base"></i>
+                                <span>Pesan via WhatsApp</span>
+                            </a>
+                        </div>
+                    </div>
+                `;
+                ebookGrid.appendChild(card);
+            });
+
+            // Attach modal preview listeners
+            document.querySelectorAll(".preview-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    const id = parseInt(btn.getAttribute("data-id"), 10);
+                    openEbookModal(id);
+                });
+            });
+        }
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener("click", () => {
+                filterBtns.forEach(b => {
+                    b.classList.remove("bg-navy-900", "text-white", "shadow-sm");
+                    b.classList.add("bg-slate-100", "text-slate-600");
+                });
+                btn.classList.add("bg-navy-900", "text-white", "shadow-sm");
+                btn.classList.remove("bg-slate-100", "text-slate-600");
+                activeCategory = btn.getAttribute("data-category");
+                renderEbooks();
+            });
+        });
+
+        searchInput.addEventListener("input", renderEbooks);
+
+        // Modal Detail E-Book Logic
+        const ebookModal = document.getElementById("ebook-modal");
+        const closeEbookModalBtn = document.getElementById("close-ebook-modal");
+
+        function openEbookModal(id) {
+            const book = ebooksData.find(b => b.id === id);
+            if (!book) return;
+
+            document.getElementById("modal-category").textContent = book.category + " • " + book.pages;
+            document.getElementById("modal-title").textContent = book.title;
+            document.getElementById("modal-desc").textContent = book.shortDesc;
+            document.getElementById("modal-price").textContent = formatIDR(book.price);
+            document.getElementById("modal-wa-btn").href = createWhatsAppOrderUrl(book.title, book.price);
+
+            const tocList = document.getElementById("modal-toc");
+            tocList.innerHTML = book.toc.map(item => `
+                <li class="flex items-start gap-2.5">
+                    <i class="fa-solid fa-check text-emerald-600 mt-1 text-xs"></i>
+                    <span>${item}</span>
+                </li>
+            `).join("");
+
+            ebookModal.classList.remove("hidden");
+            ebookModal.classList.add("flex");
+        }
+
+        closeEbookModalBtn.addEventListener("click", () => {
+            ebookModal.classList.add("hidden");
+            ebookModal.classList.remove("flex");
+        });
+
+        ebookModal.addEventListener("click", (e) => {
+            if (e.target === ebookModal) {
+                ebookModal.classList.add("hidden");
+                ebookModal.classList.remove("flex");
+            }
+        });
+
+        // ==================== KALKULATOR BEA MASUK & PDRI ====================
+        const calcCurrency = document.getElementById("calc-currency");
+        const kursWrapper = document.getElementById("kurs-wrapper");
+        const calcKurs = document.getElementById("calc-kurs");
+        const calcFob = document.getElementById("calc-fob");
+        const calcFreight = document.getElementById("calc-freight");
+        const calcInsurance = document.getElementById("calc-insurance");
+        const calcBm = document.getElementById("calc-bm");
+        const calcPpn = document.getElementById("calc-ppn");
+        const calcPph = document.getElementById("calc-pph");
+
+        // Pembulatan ke atas dalam ribuan penuh (aturan resmi DJBC)
+        function ceilToThousand(val) {
+            if (val <= 0) return 0;
+            return Math.ceil(val / 1000) * 1000;
+        }
+
+        function calculateCustomsTaxes() {
+            const curr = calcCurrency.value;
+            const kurs = curr === "USD" ? (parseFloat(calcKurs.value) || 0) : 1;
+            const fob = parseFloat(calcFob.value) || 0;
+            const freight = parseFloat(calcFreight.value) || 0;
+            const insurance = parseFloat(calcInsurance.value) || 0;
+
+            const bmRate = parseFloat(calcBm.value) || 0;
+            const ppnRate = parseFloat(calcPpn.value) || 0;
+            const pphRate = parseFloat(calcPph.value) || 0;
+
+            // Update label mata uang
+            document.querySelectorAll(".curr-label").forEach(el => el.textContent = curr);
+            document.getElementById("res-cif-curr").textContent = curr;
+
+            if (curr === "IDR") {
+                kursWrapper.classList.add("opacity-40", "pointer-events-none");
+            } else {
+                kursWrapper.classList.remove("opacity-40", "pointer-events-none");
+            }
+
+            // Total CIF Valas & Nilai Pabean IDR
+            const totalCifValas = fob + freight + insurance;
+            const nilaiPabeanIdr = Math.round(totalCifValas * kurs);
+
+            // Perhitungan Bea Masuk & PDRI (masing-masing dibulatkan ke atas kelipatan Rp 1.000)
+            const beaMasuk = ceilToThousand(nilaiPabeanIdr * (bmRate / 100));
+            const nilaiImpor = nilaiPabeanIdr + beaMasuk;
+            const ppnImpor = ceilToThousand(nilaiImpor * (ppnRate / 100));
+            const pph22 = ceilToThousand(nilaiImpor * (pphRate / 100));
+            const totalPungutan = beaMasuk + ppnImpor + pph22;
+
+            // Render Output
+            document.getElementById("res-cif-valas").textContent = curr === "USD"
+                ? `USD ${totalCifValas.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
+                : formatIDR(totalCifValas);
+
+            document.getElementById("res-cif-idr").textContent = formatIDR(nilaiPabeanIdr);
+            document.getElementById("res-bm-rate").textContent = bmRate;
+            document.getElementById("res-bm-idr").textContent = formatIDR(beaMasuk);
+            document.getElementById("res-nilai-impor").textContent = formatIDR(nilaiImpor);
+            document.getElementById("res-ppn-rate").textContent = ppnRate;
+            document.getElementById("res-ppn-idr").textContent = formatIDR(ppnImpor);
+            document.getElementById("res-pph-rate").textContent = pphRate;
+            document.getElementById("res-pph-idr").textContent = formatIDR(pph22);
+            document.getElementById("res-total-pungutan").textContent = formatIDR(totalPungutan);
+
+            // Update tombol konsultasi WA dengan hasil simulasi
+            const waText = `Halo Admin PINTAR EXIM, saya baru saja mencoba simulasi kalkulator impor:\n- Nilai Pabean: ${formatIDR(nilaiPabeanIdr)}\n- Bea Masuk (${bmRate}%): ${formatIDR(beaMasuk)}\n- PPN (${ppnRate}%): ${formatIDR(ppnImpor)}\n- PPh 22 (${pphRate}%): ${formatIDR(pph22)}\n- Total Pungutan: ${formatIDR(totalPungutan)}\n\nSaya ingin konsultasi mengenai tarif HS Code barang saya.`;
+            document.getElementById("consult-calc-wa").href = `https://wa.me/${ADMIN_WA_NUMBER}?text=${encodeURIComponent(waText)}`;
+        }
+
+        [calcCurrency, calcKurs, calcFob, calcFreight, calcInsurance, calcBm, calcPpn, calcPph].forEach(input => {
+            input.addEventListener("input", calculateCustomsTaxes);
+            input.addEventListener("change", calculateCustomsTaxes);
+        });
+
+        document.getElementById("reset-calc-btn").addEventListener("click", () => {
+            calcCurrency.value = "USD";
+            calcKurs.value = 16250;
+            calcFob.value = 10000;
+            calcFreight.value = 450;
+            calcInsurance.value = 50;
+            calcBm.value = 5;
+            calcPpn.value = "11";
+            calcPph.value = "2.5";
+            calculateCustomsTaxes();
+            showToast("Nilai simulasi dikembalikan ke contoh awal.");
+        });
+
+        document.getElementById("copy-calc-btn").addEventListener("click", () => {
+            const summaryText = [
+                "=== SIMULASI BEA MASUK & PDRI - PINTAR EXIM ===",
+                `Total CIF: ${document.getElementById("res-cif-valas").textContent}`,
+                `Nilai Pabean (IDR): ${document.getElementById("res-cif-idr").textContent}`,
+                `Bea Masuk (${calcBm.value}%): ${document.getElementById("res-bm-idr").textContent}`,
+                `Nilai Impor: ${document.getElementById("res-nilai-impor").textContent}`,
+                `PPN Impor (${calcPpn.value}%): ${document.getElementById("res-ppn-idr").textContent}`,
+                `PPh Pasal 22 (${calcPph.value}%): ${document.getElementById("res-pph-idr").textContent}`,
+                `TOTAL PUNGUTAN NEGARA: ${document.getElementById("res-total-pungutan").textContent}`
+            ].join("\n");
+
+            const tempTextarea = document.createElement("textarea");
+            tempTextarea.value = summaryText;
+            document.body.appendChild(tempTextarea);
+            tempTextarea.select();
+            document.execCommand("copy");
+            document.body.removeChild(tempTextarea);
+
+            showToast("Hasil perhitungan berhasil disalin ke clipboard!");
+        });
+
+        // ==================== RENDER GALERI & LIGHTBOX ====================
+        const galleryGrid = document.getElementById("gallery-grid");
+        const galFilterBtns = document.querySelectorAll(".gal-filter-btn");
+        const galModal = document.getElementById("gallery-modal");
+        let activeGalCat = "Semua";
+
+        function renderGallery() {
+            const items = galleryData.filter(item => activeGalCat === "Semua" || item.category === activeGalCat);
+            galleryGrid.innerHTML = items.map(item => `
+                <div data-gal-id="${item.id}" class="gal-card cursor-pointer bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-sm hover:shadow-lg transition-all group">
+                    <div class="h-44 bg-gradient-to-br ${item.bgClass} p-6 text-white flex flex-col justify-between relative overflow-hidden">
+                        <div class="absolute -right-4 -bottom-4 text-white/10 text-7xl group-hover:scale-110 transition-transform">
+                            <i class="fa-solid ${item.icon}"></i>
+                        </div>
+                        <span class="self-start px-2.5 py-1 rounded-md bg-white/15 text-[10px] font-bold uppercase tracking-wider">
+                            ${item.category}
+                        </span>
+                        <div class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center text-amber-300 text-lg">
+                            <i class="fa-solid ${item.icon}"></i>
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-display font-bold text-base text-navy-900 group-hover:text-sky-600 transition-colors">${item.title}</h3>
+                        <p class="text-xs text-slate-600 mt-1.5 line-clamp-2 leading-relaxed">${item.desc}</p>
+                        <span class="inline-flex items-center gap-1 text-[11px] font-semibold text-sky-600 mt-3">
+                            <span>Perbesar Detail</span>
+                            <i class="fa-solid fa-up-right-from-square text-[10px]"></i>
+                        </span>
+                    </div>
+                </div>
+            `).join("");
+
+            document.querySelectorAll(".gal-card").forEach(card => {
+                card.addEventListener("click", () => {
+                    const id = parseInt(card.getAttribute("data-gal-id"), 10);
+                    const item = galleryData.find(g => g.id === id);
+                    if (!item) return;
+
+                    const visual = document.getElementById("gal-modal-visual");
+                    visual.className = `h-64 sm:h-72 w-full flex flex-col items-center justify-center p-8 text-white bg-gradient-to-br ${item.bgClass}`;
+                    visual.innerHTML = `
+                        <i class="fa-solid ${item.icon} text-6xl text-amber-300 mb-4"></i>
+                        <p class="font-display font-bold text-lg text-center max-w-md">${item.title}</p>
+                    `;
+                    document.getElementById("gal-modal-cat").textContent = item.category;
+                    document.getElementById("gal-modal-title").textContent = item.title;
+                    document.getElementById("gal-modal-desc").textContent = item.desc;
+
+                    galModal.classList.remove("hidden");
+                    galModal.classList.add("flex");
+                });
+            });
+        }
+
+        galFilterBtns.forEach(btn => {
+            btn.addEventListener("click", () => {
+                galFilterBtns.forEach(b => {
+                    b.classList.remove("bg-navy-900", "text-white");
+                    b.classList.add("bg-slate-100", "text-slate-600");
+                });
+                btn.classList.add("bg-navy-900", "text-white");
+                btn.classList.remove("bg-slate-100", "text-slate-600");
+                activeGalCat = btn.getAttribute("data-gal");
+                renderGallery();
+            });
+        });
+
+        document.getElementById("close-gal-modal").addEventListener("click", () => {
+            galModal.classList.add("hidden");
+            galModal.classList.remove("flex");
+        });
+
+        galModal.addEventListener("click", (e) => {
+            if (e.target === galModal) {
+                galModal.classList.add("hidden");
+                galModal.classList.remove("flex");
+            }
+        });
+
+        // ==================== FORMULIR KONTAK & MOBILE MENU ====================
+        const contactForm = document.getElementById("contact-form");
+        contactForm.addEventListener("submit", (e) => {
+            e.preventDefault();
+            const name = document.getElementById("contact-name").value.trim();
+            const company = document.getElementById("contact-company").value.trim() || "-";
+            const topic = document.getElementById("contact-topic").value;
+            const message = document.getElementById("contact-message").value.trim();
+
+            const waMessage = `Halo Admin PINTAR EXIM,\n\nNama: *${name}*\nPerusahaan/Instansi: ${company}\nTopik: *${topic}*\n\nPesan:\n${message}`;
+            const waUrl = `https://wa.me/${ADMIN_WA_NUMBER}?text=${encodeURIComponent(waMessage)}`;
+            window.open(waUrl, "_blank", "noopener,noreferrer");
+        });
+
+        document.getElementById("submit-web-only").addEventListener("click", () => {
+            const name = document.getElementById("contact-name").value.trim();
+            const message = document.getElementById("contact-message").value.trim();
+            if (!name || !message) {
+                showToast("Mohon lengkapi Nama dan Detail Pesan terlebih dahulu.");
+                return;
+            }
+            contactForm.reset();
+            showToast(`Terima kasih ${name}, pesan Anda telah tercatat oleh tim PINTAR EXIM!`);
+        });
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+        const mobileMenu = document.getElementById("mobile-menu");
+
+        mobileMenuBtn.addEventListener("click", () => {
+            mobileMenu.classList.toggle("hidden");
+        });
+
+        document.querySelectorAll(".mobile-link").forEach(link => {
+            link.addEventListener("click", () => {
+                mobileMenu.classList.add("hidden");
+            });
+        });
+
+        // Inisialisasi saat halaman dimuat
+        window.addEventListener("DOMContentLoaded", () => {
+            renderEbooks();
+            calculateCustomsTaxes();
+            renderGallery();
+        });
+    </script>
+</body>
+</html>
